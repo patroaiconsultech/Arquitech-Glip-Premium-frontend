@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+
 test("all app routes are protected by membership boundary",()=>{
   const app=fs.readFileSync("src/App.tsx","utf8");
   const appRoutes=[...app.matchAll(/<Route path="(\/app[^"]*)"/g)].map(x=>x[1]);

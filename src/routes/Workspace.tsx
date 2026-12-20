@@ -1,4 +1,4 @@
-import {useEffect,useState} from "react";
+import {useEffect,useState,useRef} from "react";
 import {Link} from "react-router-dom";
 import Shell from "../components/Shell";
 import {api} from "../api";
@@ -10,6 +10,8 @@ export default function Workspace(){
   const [success,setSuccess]=useState("");
   const [creating,setCreating]=useState(false);
 
+  const pending=useRef<{name:string,key:string}|null>(null);
+  const lock=useRef(false);
   async function load(){
     try{
       const items=await api.projects();
@@ -27,14 +29,17 @@ export default function Workspace(){
   async function create(e:React.FormEvent){
     e.preventDefault();
     const projectName=name.trim();
-    if(!projectName||creating)return;
+    if(!projectName||lock.current)return;
+    lock.current=true;
+    if(pending.current?.name!==projectName)pending.current={name:projectName,key:crypto.randomUUID()};
 
     setCreating(true);
     setError("");
     setSuccess("");
 
     try{
-      const created=await api.createProject(projectName);
+      const created=await api.createProject(projectName,pending.current!.key);
+      pending.current=null;
       setName("");
 
       if(created?.id){
@@ -50,6 +55,7 @@ export default function Workspace(){
     }catch(e:any){
       setError(e?.message||"Não foi possível criar o projeto.");
     }finally{
+      lock.current=false;
       setCreating(false);
     }
   }

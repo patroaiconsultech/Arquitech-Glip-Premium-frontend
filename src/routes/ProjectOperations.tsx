@@ -2,6 +2,7 @@ import {useEffect,useState} from "react";
 import {Link,useParams,useSearchParams} from "react-router-dom";
 import Shell from "../components/Shell";
 import {api} from "../api";
+import PrimiciasEntry from "./PrimiciasEntry";
 
 const loaders:Record<string,(id:string)=>Promise<any[]>>={
   stages:api.stages,tasks:api.tasks,milestones:api.milestones,schedule:api.schedule,
@@ -30,6 +31,7 @@ export default function ProjectOperations(){
       <p>Dados do domínio GLIP. Nenhuma leitura direta da Efatà.</p>
     </div><Link className="button ghost" to={`/app/projects/${projectId}`}>Voltar ao projeto</Link></div>
     {error&&<div className="notice error">{error}</div>}
+    {(view==="tasks"||view==="documents")&&<PrimiciasEntry key={projectId+":"+view} projectId={projectId} view={view} onSaved={()=>loaders[view](projectId).then(setItems).catch(e=>setError(e.message))}/>}
     <div className="operation-list">
       {items.map((x:any)=><div className="glass operation-row" key={x.id}>
         <div><strong>{x.title||x.name||x.label||x.subject||x.summary||x.fact_key||x.capability_id||"Registro"}</strong>
