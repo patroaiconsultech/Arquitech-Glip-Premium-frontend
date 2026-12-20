@@ -1,0 +1,38 @@
+name: GLIP R039 STAGING HTTP smoke
+on:
+  push:
+    branches: [primicias/r039-staging-smoke]
+    paths: [.github/workflows/r039-staging-smoke.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      BACKEND: https://arquitech-glip-premium-backend-staging.up.railway.app
+      FRONTEND: https://arquitech-glip-premium-frontend-staging.up.railway.app
+    steps:
+      - name: Verify real STAGING runtime without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 3 --retry-delay 3 --max-time 20 "$BACKEND/health/live" > live.json
+          jq -e '.status=="ok" and .service=="glip-backend"' live.json
+          curl -fsS --retry 3 --retry-delay 3 --max-time 20 "$BACKEND/health/ready" > ready.json
+          jq -e '.status=="ready" and .core.database_connect==true and .core.migration_current==true and .core.auth_ready==true' ready.json
+          jq '{status,core}' ready.json
+          curl -fsS --max-time 20 "$FRONTEND/health" > frontend.json
+          jq -e '.status=="ok" and .service=="glip-frontend" and .backend_proxy_configured==true' frontend.json
+          jq '{status,service,backend_proxy_configured,commit}' frontend.json
+          curl -fsS --max-time 20 "$FRONTEND/api/v1/capabilities" > capabilities.json
+          jq -e '.schema_version=="glip.capability-registry.v1" and (.items|type=="array")' capabilities.json > /dev/null
+          direct=$(curl -sS --max-time 20 -o direct.json -w '%{http_code}' "$BACKEND/api/v1/me")
+          proxy=$(curl -sS --max-time 20 -o proxy.json -w '%{http_code}' "$FRONTEND/api/v1/me")
+          test "$direct" = "$proxy"
+          case "$proxy" in 401|403) ;; *) echo "Unexpected unauthenticated status: $proxy"; exit 1;; esac
+          jq -e 'has("detail")' proxy.json > /dev/null
+          curl -fsS --max-time 20 "$FRONTEND/login" > login.html
+          grep -qi '<html' login.html
+          echo "PASS: frontend, backend, database, migration, proxy, unauthenticated denial and login route"
