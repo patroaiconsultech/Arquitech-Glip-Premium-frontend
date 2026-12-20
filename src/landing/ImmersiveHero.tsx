@@ -13,7 +13,7 @@ export default function ImmersiveHero(){
       <h1>Projetar é imaginar.<br/><span>Gerenciar é lembrar.</span><br/><em>Decidir é compreender.</em></h1>
       <p>A GLIP transforma cada projeto em um contexto vivo: pessoas, documentos, etapas, decisões, riscos e comunicação — conectados à inteligência governada Efatà 777.</p>
       <div className="hero-cta-row">
-        <Link className="button primary" to="/app">Entrar na GLIP</Link>
+        <Link className="button primary" to="/login?return_to=/app">Entrar na GLIP</Link>
         <a className="button ghost" href="#cases-v5">Percorrer projetos</a>
       </div>
       <div className="hero-v5-proof">

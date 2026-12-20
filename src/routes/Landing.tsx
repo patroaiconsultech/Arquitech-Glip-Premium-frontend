@@ -24,7 +24,7 @@ export default function Landing(){
     <div className="v5-cursor-light"/>
     <header className="landing-nav landing-nav-v5">
       <div className="brand glip-brand-v4"><span className="brand-orb-v4" aria-hidden="true"/><span>GLIP</span></div>
-      <nav className="nav-links"><a href="#cases-v5">Projetos</a><a href="#journey-v5">Jornada</a><a href="#kernel-v5">Inteligência</a><a href="#sabrina-v5">Sabrina</a><Link className="button ghost" to="/app">Entrar</Link></nav>
+      <nav className="nav-links"><a href="#cases-v5">Projetos</a><a href="#journey-v5">Jornada</a><a href="#kernel-v5">Inteligência</a><a href="#sabrina-v5">Sabrina</a><Link className="button ghost" to="/login?return_to=/app">Entrar</Link></nav>
     </header>
 
     <ImmersiveHero/>
@@ -73,7 +73,7 @@ export default function Landing(){
       <div className="v5-final-halo"/>
       <small>GLIP • PROJECT INTELLIGENCE EXPERIENCE</small>
       <h2>O projeto deixa de ser<br/>uma coleção de arquivos.<br/><em>Ele ganha continuidade.</em></h2>
-      <Link className="button primary" to="/app">Entrar na plataforma</Link>
+      <Link className="button primary" to="/login?return_to=/app">Entrar na plataforma</Link>
     </section>
 
     <footer className="footer-v3"><b>GLIP</b><span>Project Intelligence Experience · V5</span><small>domain plane × Efatà 777</small></footer>
