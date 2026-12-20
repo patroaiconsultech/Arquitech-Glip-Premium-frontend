@@ -22,7 +22,9 @@ test("native login requires explicit tenant email and password",()=>{
 });
 
 test("login errors are intentionally uniform to user",()=>{
-  assert.match(login,/Credenciais inválidas/);
+  assert.match(login,/catch\s*\{\s*setPassword\(""\);\s*setError\("Não foi possível entrar com esses dados\."\);/);
+  assert.match(login,/if\(busy\)return;/);
+  assert.match(login,/disabled=\{busy\}/);
 });
 
 test("protected flow redirects locally, not to external identity provider",()=>{
