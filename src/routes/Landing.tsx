@@ -15,8 +15,47 @@ const steps=[
   {title:"Desenvolver",description:"Trabalhamos os detalhes do projeto para orientar as próximas decisões e sua execução."}
 ];
 
-export default function Landing(){
+function CommercialHero(){
   const heroCase=cases[0];
+  return <section className="gc-wrap gc-hero">
+        <div>
+          <div className="gc-eyebrow">Arquitetura comercial e interiores</div>
+          <h1>Espaços que expressam sua marca e transformam experiências.</h1>
+          <p>Projetamos ambientes que unem identidade, funcionalidade e cuidado com as pessoas. Da primeira ideia aos detalhes que fazem a diferença.</p>
+          <div className="gc-actions"><a className="gc-cta" href="#contato">Vamos conversar sobre seu projeto</a><a className="gc-cta gc-outline" href="#projetos">Conheça nosso portfólio</a></div>
+        </div>
+        <figure className="gc-photo"><img src={caseAsset(heroCase)} alt={heroCase.title+" — projeto GLiP Arquitetura"} fetchPriority="high"/><figcaption>{heroCase.title} · Projeto GLiP</figcaption></figure>
+      </section>;
+}
+
+function CommercialPortfolio(){
+  return <section id="projetos" className="gc-wrap gc-section">
+        <div className="gc-heading"><div><div className="gc-eyebrow">Portfólio</div><h2>Projetos com personalidade.</h2></div><p>Cada espaço tem uma história, uma finalidade e uma identidade própria. Conheça alguns dos projetos da GLiP.</p></div>
+        <div className="gc-grid">{cases.map(item=><figure className="gc-case" key={item.slug}><img src={caseAsset(item)} alt={item.title+" — projeto GLiP"} loading="lazy" decoding="async"/><figcaption><small>{item.category}</small><h3>{item.title}</h3><p>{item.statement}</p></figcaption></figure>)}</div>
+      </section>;
+}
+
+function CommercialServices(){
+  return <section id="servicos" className="gc-wrap gc-section">
+        <div className="gc-heading"><div><div className="gc-eyebrow">O que fazemos</div><h2>Arquitetura alinhada ao seu negócio.</h2></div><p>O projeto começa pela compreensão do que você precisa: a marca, as pessoas que ocuparão o espaço e a forma como ele deve funcionar.</p></div>
+        <div className="gc-three">{services.map(s=><article key={s.title} className="gc-card"><h3>{s.title}</h3><p>{s.description}</p></article>)}</div>
+      </section>;
+}
+
+function CommercialProcess(){
+  return <section id="processo" className="gc-wrap gc-section">
+        <div className="gc-heading"><div><div className="gc-eyebrow">Nossa abordagem</div><h2>Da ideia ao projeto.</h2></div><p>Clareza nas etapas, diálogo e atenção aos detalhes para transformar suas necessidades em decisões de arquitetura.</p></div>
+        <div className="gc-three">{steps.map(s=><article key={s.title} className="gc-card"><h3>{s.title}</h3><p>{s.description}</p></article>)}</div>
+      </section>;
+}
+
+function CommercialContact(){
+  return <section id="contato" className="gc-wrap gc-section">
+        <div className="gc-contact"><h2>Seu próximo espaço começa com uma conversa.</h2><div><p>Conte o que você tem em mente: o tipo de espaço, sua localização e o momento do projeto.</p><a className="gc-cta" href={contact}>Solicitar orçamento por e-mail</a><a className="gc-email" href={"mailto:"+email}>{email}</a></div></div>
+      </section>;
+}
+
+export default function Landing(){
   useEffect(()=>{
     const previous=document.title;
     document.title="GLiP Arquitetura | Projetos comerciais, interiores e experiências";
@@ -69,30 +108,11 @@ export default function Landing(){
       </nav>
     </header>
     <main>
-      <section className="gc-wrap gc-hero">
-        <div>
-          <div className="gc-eyebrow">Arquitetura comercial e interiores</div>
-          <h1>Espaços que expressam sua marca e transformam experiências.</h1>
-          <p>Projetamos ambientes que unem identidade, funcionalidade e cuidado com as pessoas. Da primeira ideia aos detalhes que fazem a diferença.</p>
-          <div className="gc-actions"><a className="gc-cta" href="#contato">Vamos conversar sobre seu projeto</a><a className="gc-cta gc-outline" href="#projetos">Conheça nosso portfólio</a></div>
-        </div>
-        <figure className="gc-photo"><img src={caseAsset(heroCase)} alt={heroCase.title+" — projeto GLiP Arquitetura"} fetchPriority="high"/><figcaption>{heroCase.title} · Projeto GLiP</figcaption></figure>
-      </section>
-      <section id="projetos" className="gc-wrap gc-section">
-        <div className="gc-heading"><div><div className="gc-eyebrow">Portfólio</div><h2>Projetos com personalidade.</h2></div><p>Cada espaço tem uma história, uma finalidade e uma identidade própria. Conheça alguns dos projetos da GLiP.</p></div>
-        <div className="gc-grid">{cases.map(item=><figure className="gc-case" key={item.slug}><img src={caseAsset(item)} alt={item.title+" — projeto GLiP"} loading="lazy" decoding="async"/><figcaption><small>{item.category}</small><h3>{item.title}</h3><p>{item.statement}</p></figcaption></figure>)}</div>
-      </section>
-      <section id="servicos" className="gc-wrap gc-section">
-        <div className="gc-heading"><div><div className="gc-eyebrow">O que fazemos</div><h2>Arquitetura alinhada ao seu negócio.</h2></div><p>O projeto começa pela compreensão do que você precisa: a marca, as pessoas que ocuparão o espaço e a forma como ele deve funcionar.</p></div>
-        <div className="gc-three">{services.map(s=><article key={s.title} className="gc-card"><h3>{s.title}</h3><p>{s.description}</p></article>)}</div>
-      </section>
-      <section id="processo" className="gc-wrap gc-section">
-        <div className="gc-heading"><div><div className="gc-eyebrow">Nossa abordagem</div><h2>Da ideia ao projeto.</h2></div><p>Clareza nas etapas, diálogo e atenção aos detalhes para transformar suas necessidades em decisões de arquitetura.</p></div>
-        <div className="gc-three">{steps.map(s=><article key={s.title} className="gc-card"><h3>{s.title}</h3><p>{s.description}</p></article>)}</div>
-      </section>
-      <section id="contato" className="gc-wrap gc-section">
-        <div className="gc-contact"><h2>Seu próximo espaço começa com uma conversa.</h2><div><p>Conte o que você tem em mente: o tipo de espaço, sua localização e o momento do projeto.</p><a className="gc-cta" href={contact}>Solicitar orçamento por e-mail</a><a className="gc-email" href={"mailto:"+email}>{email}</a></div></div>
-      </section>
+      <CommercialHero/>
+      <CommercialPortfolio/>
+      <CommercialServices/>
+      <CommercialProcess/>
+      <CommercialContact/>
     </main>
     <footer className="gc-wrap gc-footer"><strong>GLiP Arquitetura</strong><a href={"mailto:"+email}>{email}</a><Link to="/login?return_to=/app">Área Premium</Link></footer>
   </div>
