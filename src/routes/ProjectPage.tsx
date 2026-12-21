@@ -2,6 +2,7 @@ import {useEffect,useState} from "react";
 import {Link,useParams} from "react-router-dom";
 import Shell from "../components/Shell";
 import {api} from "../api";
+import ProjectScope from "./ProjectScope";
 
 const modules=[
   ["Timeline","schedule"],["Etapas","stages"],["Tarefas","tasks"],["Decisões","decisions"],
@@ -9,17 +10,17 @@ const modules=[
   ["Comunicação","communications"],["Memória","memory"],["Execuções","executions"]
 ];
 
-export default function ProjectPage(){
-  const {projectId=""}=useParams();
-  const [p,setP]=useState<any>(),[s,setS]=useState<any>(),[ov,setOv]=useState<any>(),[memory,setMemory]=useState<any[]>([]),[executions,setExecutions]=useState<any[]>([]);
+export default function ProjectPage(){const {projectId=""}=useParams();return <ProjectDetail key={projectId} projectId={projectId}/>;}
+function ProjectDetail({projectId}:{projectId:string}){
+  const [p,setP]=useState<any>(),[s,setS]=useState<any>(),[ov,setOv]=useState<any>(),[memory,setMemory]=useState<any[]>([]),[executions,setExecutions]=useState<any[]>([]),[error,setError]=useState("");
   useEffect(()=>{
-    api.project(projectId).then(setP);
+    api.project(projectId).then(setP).catch(()=>setError("Não foi possível abrir o projeto."));
     api.summary(projectId).then(setS).catch(()=>{});
-    api.overview(projectId).then(setOv);
-    api.memory(projectId).then(setMemory);
-    api.executions(projectId).then(setExecutions);
+    api.overview(projectId).then(setOv).catch(()=>{});
+    api.memory(projectId).then(setMemory).catch(()=>{});
+    api.executions(projectId).then(setExecutions).catch(()=>{});
   },[projectId]);
-  if(!p)return <Shell><p>Carregando…</p></Shell>;
+  if(!p)return <Shell><p role="status">{error||"Carregando…"}</p><Link to="/app">Voltar aos projetos</Link></Shell>;
   return <Shell>
     <div className="page-head"><div>
       <span className="section-kicker">PROJETO • CTX v{p.context_version}</span>
@@ -36,6 +37,7 @@ export default function ProjectPage(){
       <div className="glass metric"><small>Memórias ativas</small><strong>{memory.length}</strong></div>
     </div>
 
+    {!p.archived_at&&<ProjectScope projectId={projectId} initial={p.description||""} onSaved={setP}/>}
     <section className="module-section">
       <span className="section-kicker">PROJECT HUB</span><h2>Operação do projeto</h2>
       <div className="module-grid">
