@@ -31,7 +31,8 @@ function Records({projectId,view}:{projectId:string;view:string}){
   const detailViews=["tasks","documents","budgets"];
   return <>
     {error&&<div className="notice error" role="alert">{error} <button className="button ghost" onClick={()=>setRevision(n=>n+1)}>Tentar novamente</button></div>}
-    {!error&&view==="documents"&&<><DocumentUpload projectId={projectId} onSaved={()=>setRevision(n=>n+1)}/><ManualLibrary projectId={projectId} documents={items}/></>}
+    {!error&&view==="documents"&&<DocumentUpload projectId={projectId} onSaved={()=>setRevision(n=>n+1)}/>}
+    {!error&&view==="documents"&&<ManualLibrary projectId={projectId} documents={items}/>}
     {!error&&detailViews.includes(view)&&<PrimiciasEntry projectId={projectId} view={view} onSaved={()=>setRevision(n=>n+1)}/>}
     {loading&&<p role="status">Carregando registros…</p>}
     <div className="operation-list">
