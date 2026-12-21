@@ -61,3 +61,29 @@ Determinação complementar do CEO: permitir que fabricantes (ex.: mobiliário s
 ### Aceite LAB e bloqueios
 
 RFQ fictício de mobiliário com três convidados, três propostas distintas, uma escolha expressa e orçamento contratado separado do estimado; acesso cruzado negado, convite expirado/revogado, envio duplicado, proposta vencida, mudança de revisão, propostas não comparáveis, cancelamento e comissão apenas simulada. Nenhum arquivo real transmitido ou contato comercial estabelecido neste registro.
+
+## NS04.2-A / NS04.3-A — Shopping assistant multiloja e lista de compra inteligente
+
+Direção complementar do CEO, 21/12/2026. Prospecção: Home 7200 (Porto Alegre), Cassol, Leroy Merlin, Mercado Livre e AliExpress; nenhum vínculo comercial existente ou acesso a API confirmado. Abertura a outros fornecedores nacionais e internacionais.
+
+### Descoberta e comparação
+- Lista de compras vinculada ao projeto, ambiente, especificação, quantidade e orçamento. Pesquisa por atributos, SKU/GTIN quando disponível, e alternativas funcionais aprovadas pelo arquiteto; não comparar produtos incompatíveis como equivalentes.
+- Adaptadores autorizados: catálogo manual/CSV/feed parceiro primeiro, APIs oficiais e programas comerciais mediante aprovação depois. Consulta sob demanda, cache conforme contrato, carimbo de atualização, preço/estoque verificados; sem scraping contrário a termos, sem contornar restrições, sem simular API de compra.
+- Apresentar idealmente 3 a 4 ofertas independentes, somente quando existirem: menor custo total entregue, melhor prazo, melhor combinação de especificação/garantia e disponibilidade. Mostrar fornecedor, preço unitário, quantidade, frete, tributos/importação estimados quando aplicável, prazo, política de troca, fonte e validade. Identificar impossibilidade de cotar, sem preencher lacunas fictícias.
+- Otimizar cesta total por fornecedor, frete agregado, prazo limite e orçamento aprovado (não somente menor preço por item); preservar escolha do usuário, alternativas fora do ecossistema, transparência de comissão e adequação técnica.
+
+### Compra assistida e compra integrada
+1. LAB: catálogos sintéticos + lista de compra revisável, links exemplificativos não comerciais; comparação determinística e evidência de preço/estoque.
+2. Piloto comercial: atualização de catálogo pactuada; lista aprovada com links externos ou carrinhos parceiros quando oficialmente disponíveis; indicação remunerada só contratada; sem compra automatizada.
+3. Checkout multiloja: criar pedidos por vendedor exclusivamente em APIs/parcerias que suportem compra, via pagamento aprovado e autorizado pelo cliente; confirmar itens, quantidades, vendedor, endereço, custo total, prazo e eventuais taxas em tela de aprovação. Revalidar antes de emitir; qualquer mudança material exige nova aprovação. Não armazenar cartão nem compartilhar credenciais.
+4. Operação: rastreamento por pedido, entregas parciais, notas fiscais, devoluções, cancelamentos, estornos, conciliação, comissão elegível; falha parcial não repete pedidos, exige decisão humana para substituição. Internacional: confirmar custo total, prazo, compatibilidade, garantia e regras de importação antes de habilitar.
+
+### Diligência preliminar (não é prova de parceria)
+- Home 7200: catálogo e contato no site https://www.home7200.com.br/empresa ; propor piloto local com catálogo e cotação de decoração/móveis.
+- Cassol: canais digitais oficiais https://blog.cassol.com.br/curadoria-cassol/ ; negociar catálogo/estoque regional e referência comercial.
+- Leroy Merlin: programa marketplace voltado a vendedores https://www.leroymerlin.com.br/faq-marketplace/ ; não equivale a API autorizada de compra; negociar acesso comercial específico.
+- Mercado Livre: documentação DevCenter atualizada em 14/12/2026 https://developers.mercadolivre.com.br/crie-uma-aplicacao-no-mercado-livre informa que APIs de gestão de compras e afiliados não estão disponíveis; respeitar canais oficiais e negociar eventual parceria, sem automatizar compra/afiliados por rotas não autorizadas.
+- AliExpress: candidato para diligência de programa de afiliados, catálogo e condições de integração comercial; elegibilidade e suporte a compra do lado comprador não verificados em fonte primária nesta rodada. Não pressupor checkout ou automação de compra autorizada.
+
+### Gate
+Dados sintéticos e zero novos contratos no LAB. Contraprovas: produto incompatível, preço expirado, frete torna opção unitária mais cara, estoque insuficiente, alteração de cesta após aceite, compra duplicada, falha parcial, cancelamento, comissão não elegível; exibir 1-2 ofertas quando não existirem 3-4. Nenhuma aquisição real, credencial de parceiros, cadastro de afiliado ou contato externo nesta rodada. Validar jurídico/fiscal, regras profissionais, proteção de dados e termos dos parceiros antes de ativar compras ou monetização.
