@@ -46,8 +46,26 @@ test("project hub exposes standalone operational modules",()=>{
     assert.ok(project.includes(label),label);
   }
 });
-test("v5 landing remains componentized",()=>{
-  assert.match(landing,/ImmersiveHero/);assert.match(landing,/CaseReel/);assert.match(landing,/CognitiveStory/);
+test("R039 commercial landing remains componentized",()=>{
+  for(const component of ["CommercialHero","CommercialPortfolio","CommercialServices","CommercialProcess","CommercialContact"]){
+    assert.ok(landing.includes("function "+component+"()"),component);
+    assert.ok(landing.includes("<"+component+"/>"),component);
+  }
+});
+test("R039 commercial landing preserves portfolio, enquiry and premium access",()=>{
+  assert.match(landing,/cases\.map/);
+  assert.match(landing,/caseAsset\(item\)/);
+  assert.match(landing,/loading="lazy"/);
+  assert.match(landing,/mailto:/);
+  assert.match(landing,/\/login\?return_to=\/app/);
+  for(const id of ["projetos","servicos","contato"]){
+    assert.ok(landing.includes('id="'+id+'"'));
+    assert.ok(landing.includes('href="#'+id+'"'));
+  }
+});
+test("R039 public landing does not expose internal operations",()=>{
+  assert.doesNotMatch(landing,/Ghostwriter|Approval Center|CognitiveStory|external_write|SHA-256/);
+  assert.doesNotMatch(landing,/to="\/app\//);
 });
 test("canvas retains explicit low-power budget",()=>{
   const canvas=fs.readFileSync("src/components/CognitiveCanvas.tsx","utf8");
