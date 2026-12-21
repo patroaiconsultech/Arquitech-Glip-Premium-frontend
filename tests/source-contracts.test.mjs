@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import {createHash} from "node:crypto";
 
 const api=fs.readFileSync("src/api.ts","utf8");
 const auth=fs.readFileSync("src/auth/session.ts","utf8");
@@ -47,7 +48,7 @@ test("project hub exposes standalone operational modules",()=>{
   }
 });
 test("R039 commercial landing remains componentized",()=>{
-  for(const component of ["CommercialHero","CommercialPortfolio","CommercialServices","CommercialProcess","CommercialContact"]){
+  for(const component of ["CommercialHero","CommercialPortfolio","CommercialServices","CommercialAbout","CommercialProcess","CommercialContact"]){
     assert.ok(landing.includes("function "+component+"()"),component);
     assert.ok(landing.includes("<"+component+"/>"),component);
   }
@@ -58,7 +59,7 @@ test("R039 commercial landing preserves portfolio, enquiry and premium access",(
   assert.match(landing,/loading="lazy"/);
   assert.match(landing,/mailto:/);
   assert.match(landing,/\/login\?return_to=\/app/);
-  for(const id of ["projetos","servicos","contato"]){
+  for(const id of ["projetos","servicos","sobre","contato"]){
     assert.ok(landing.includes('id="'+id+'"'));
     assert.ok(landing.includes('href="#'+id+'"'));
   }
@@ -82,4 +83,15 @@ test("case media remains lazy below hero and supports local production mode",()=
 test("governed project memory remains exposed without send/publish",()=>{
   assert.match(api,/memoryCandidates/);assert.match(api,/promoteMemory/);assert.match(api,/approvedVersions/);
   assert.equal(/\/send\b/.test(api),false);assert.equal(/\/publish\b/.test(api),false);
+});
+
+test("GLiP original brand assets and public profile are preserved",()=>{
+  for(const [file,hash] of [["glip-logo.webp","600b399ba8fa6608aa6c5bbfaee4e0be207d4fc31a1d87789068858fc5eaa817"],["sabrina-hasse.webp","d4024c806f60f0988f146a36a0e1b2e51064151d5c2d1462bf8fcef905623166"]]){
+    const data=fs.readFileSync("public/media/brand/"+file);
+    assert.equal(data.subarray(8,12).toString(),"WEBP");
+    assert.equal(createHash("sha256").update(data).digest("hex"),hash);
+    assert.ok(landing.includes('src="/media/brand/'+file+'"'));
+  }
+  assert.match(landing,/#757a4d/);
+  assert.match(landing,/Sabrina Hasse/);
 });
