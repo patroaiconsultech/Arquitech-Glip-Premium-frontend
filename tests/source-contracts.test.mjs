@@ -48,7 +48,7 @@ test("project hub exposes standalone operational modules",()=>{
   }
 });
 test("R039 commercial landing remains componentized",()=>{
-  for(const component of ["CommercialHero","CommercialPortfolio","CommercialServices","CommercialAbout","CommercialProcess","CommercialContact"]){
+  for(const component of ["CommercialHero","CommercialPortfolio","CommercialServices","CommercialAbout","CommercialProcess","CommercialTestimonials","CommercialContact"]){
     assert.ok(landing.includes("function "+component+"()"),component);
     assert.ok(landing.includes("<"+component+"/>"),component);
   }
@@ -59,7 +59,7 @@ test("R039 commercial landing preserves portfolio, enquiry and premium access",(
   assert.match(landing,/loading="lazy"/);
   assert.match(landing,/mailto:/);
   assert.match(landing,/\/login\?return_to=\/app/);
-  for(const id of ["projetos","servicos","sobre","contato"]){
+  for(const id of ["projetos","servicos","sobre","depoimentos","contato"]){
     assert.ok(landing.includes('id="'+id+'"'));
     assert.ok(landing.includes('href="#'+id+'"'));
   }
@@ -94,4 +94,12 @@ test("GLiP original brand assets and public profile are preserved",()=>{
   }
   assert.match(landing,/#757a4d/);
   assert.match(landing,/Sabrina Hasse/);
+});
+
+test("GLiP visual identity uses olive bands and customer contact",()=>{
+  assert.match(landing,/\.gc-header\{background:var\(--accent\)/);
+  assert.match(landing,/\.gc-hero-band\{background:var\(--action\)/);
+  assert.match(landing,/https:\/\/wa\.me\/5551984600089/);
+  assert.match(landing,/rel="noopener noreferrer"/);
+  assert.match(landing,/CommercialTestimonials/);
 });
