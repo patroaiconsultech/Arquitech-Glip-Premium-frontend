@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - "primicias/r038-frontend-lab"
+      - "north-star/ns01-4-manual-library-lab"
   workflow_dispatch:
 
 permissions:

@@ -96,6 +96,12 @@ export const api={
   createTask:(p:string,title:string,due_at?:string)=>post(`/api/v1/projects/${encodeURIComponent(p)}/tasks`,{title,...(due_at?{due_at}:{})}),
   updateScope:(p:string,description:string)=>req<any>(`/api/v1/projects/${encodeURIComponent(p)}`,{method:"PATCH",body:JSON.stringify({description})}),
   createBudget:(p:string,label:string,amount_cents:number,notes:string)=>post(`/api/v1/projects/${encodeURIComponent(p)}/budgets`,{label,amount_cents,notes,currency:"BRL"}),
+  manualCatalog:()=>req<{can_publish:boolean;revisions:ManualRevision[]}>("/api/v1/manual-library"),
+  projectManuals:(p:string)=>req<(ManualRevision&{link_id:string})[]>(`/api/v1/projects/${encodeURIComponent(p)}/manual-library`),
+  registerManual:(p:string,body:{document_id:string;mall_name:string;title:string;revision:string})=>post(`/api/v1/projects/${encodeURIComponent(p)}/manual-library/register`,body),
+  linkManual:(p:string,revision_id:string)=>post(`/api/v1/projects/${encodeURIComponent(p)}/manual-library/link`,{revision_id}),
+  unlinkManual:(p:string,id:string)=>post(`/api/v1/projects/${encodeURIComponent(p)}/manual-library/${encodeURIComponent(id)}/unlink`,{}),
+  searchManuals:(p:string,query:string)=>post(`/api/v1/projects/${encodeURIComponent(p)}/manual-library/search`,{query}) as Promise<ManualSearch>,
   documentIngestionCapabilities:(p:string)=>req<{enabled:boolean;max_bytes:number;max_pages:number;preview_pages:number}>(`/api/v1/projects/${encodeURIComponent(p)}/document-ingestion/capabilities`),
   uploadProjectPDF:(p:string,file:File)=>{const form=new FormData();form.append("file",file);return upload<{id:string;sha256:string;pages:number;duplicate:boolean}>(`/api/v1/projects/${encodeURIComponent(p)}/documents/upload`,form)},
   projectPDFPreview:(p:string,d:string)=>req<{page_count:number;sha256:string;status:string;pages:{page:number;text:string}[]}>(`/api/v1/projects/${encodeURIComponent(p)}/documents/${encodeURIComponent(d)}/preview`),
@@ -194,3 +200,6 @@ export type VisualAICapabilities={
   enabled:boolean;editing_available:boolean;formats:string[];
   max_upload_bytes:number;max_daily_edits:number;disclaimer:string;
 };
+
+export interface ManualRevision{id:string;mall_name:string;title:string;revision:string;sha256:string;active:boolean}
+export interface ManualSearch{matches:(ManualRevision&{page:number;excerpt:string})[];linked_count:number;unavailable_count:number;complete:boolean;coverage:string;external_ai:boolean}
