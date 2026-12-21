@@ -26,7 +26,7 @@ export default function PrimiciasEntry({projectId,view,onSaved}:{projectId:strin
    <h2>{view==="tasks"?"Nova tarefa":view==="budgets"?"Novo orçamento preliminar":"Registrar referência documental"}</h2>
    <label>{view==="budgets"?"Descrição do orçamento":"Nome"}<input required maxLength={view==="budgets"?160:255} value={name} disabled={busy||uncertain} onChange={e=>setName(e.target.value)}/></label>
    {view==="tasks"&&<label>Prazo (opcional)<input type="date" value={due} disabled={busy||uncertain} onChange={e=>setDue(e.target.value)}/></label>}
-   {view==="documents"&&<><label>Referência de armazenamento autorizada (não envia arquivo)<input required maxLength={500} value={ref} disabled={busy||uncertain} onChange={e=>setRef(e.target.value)}/></label><p>Use uma referência já autorizada. O envio de arquivos ainda não está disponível neste módulo.</p></>}
+   {view==="documents"&&<><label>Referência de armazenamento autorizada (não envia arquivo)<input required maxLength={500} value={ref} disabled={busy||uncertain} onChange={e=>setRef(e.target.value)}/></label><p>Use uma referência já autorizada. Para enviar um PDF, use o formulário de manuais acima.</p></>}
    {view==="budgets"&&<>
      <label>Valor total estimado (R$)<input inputMode="decimal" required placeholder="Ex.: 15000,00" value={amount} disabled={busy||uncertain} onChange={e=>setAmount(e.target.value)}/></label>
      <label>Origem da estimativa e premissas<textarea required maxLength={4000} rows={3} value={notes} disabled={busy||uncertain} onChange={e=>setNotes(e.target.value)} placeholder="Ex.: cotação de prestador, referência de custos, data e inclusões."/></label>

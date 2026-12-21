@@ -3,6 +3,7 @@ import {Link,useParams,useSearchParams} from "react-router-dom";
 import Shell from "../components/Shell";
 import {api} from "../api";
 import PrimiciasEntry from "./PrimiciasEntry";
+import {DocumentUpload,DocumentPDFDetail} from "./DocumentIngestion";
 import {formatBudget} from "../operations/budget.mjs";
 
 const loaders:Record<string,(id:string)=>Promise<any[]>>={
@@ -29,6 +30,7 @@ function Records({projectId,view}:{projectId:string;view:string}){
   const detailViews=["tasks","documents","budgets"];
   return <>
     {error&&<div className="notice error" role="alert">{error} <button className="button ghost" onClick={()=>setRevision(n=>n+1)}>Tentar novamente</button></div>}
+    {!error&&view==="documents"&&<DocumentUpload projectId={projectId} onSaved={()=>setRevision(n=>n+1)}/>}
     {!error&&detailViews.includes(view)&&<PrimiciasEntry projectId={projectId} view={view} onSaved={()=>setRevision(n=>n+1)}/>}
     {loading&&<p role="status">Carregando registros…</p>}
     <div className="operation-list">
@@ -41,7 +43,7 @@ function Records({projectId,view}:{projectId:string;view:string}){
           {detailViews.includes(view)&&<button className="button ghost" type="button" aria-expanded={expanded===x.id} onClick={()=>setExpanded(expanded===x.id?null:x.id)}>{expanded===x.id?"Fechar":"Ver detalhes"}</button>}</div>
           {expanded===x.id&&<div>
             {view==="tasks"&&<p>Prazo: {x.due_at?String(x.due_at).slice(0,10):"Não definido"} · Status: {status||"Não definido"}</p>}
-            {view==="documents"&&<><p>Referência: {x.storage_ref||"Não informada"}</p><p>Versão: {x.version??"—"} · Classificação: {x.classification||"—"}</p></>}
+            {view==="documents"&&<><p>Referência: {x.storage_ref||"Não informada"}</p><p>Versão: {x.version??"—"} · Classificação: {x.classification||"—"}</p>{x.verified_sha256&&x.allowed_purposes?.includes("manual_review")&&<DocumentPDFDetail key={x.id} projectId={projectId} document={x}/>}</>}
             {view==="budgets"&&<><p>Origem e premissas: {x.notes||"Não informadas"}</p><p>Status: {status}</p></>}
           </div>}
         </div>;
