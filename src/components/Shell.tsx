@@ -53,6 +53,7 @@ export default function Shell({children,immersive=false}:{children:ReactNode;imm
       <Link className={location.pathname==="/app/providers"?"active":""} to="/app/providers">Prestadores</Link>
       <Link className={location.pathname.includes("approvals")?"active":""} to="/app/approvals">Aprovações</Link>
       <Link className={location.pathname.includes("/intelligence")?"active":""} to="/app/intelligence">Inteligência</Link>
+      <Link className={location.pathname==="/app/profile"?"active":""} aria-current={location.pathname==="/app/profile"?"page":undefined} to="/app/profile">Minha conta</Link>
       {owner&&<Link className={location.pathname==="/app/admin"?"active":""} to="/app/admin">Administração</Link>}
     </nav>
     <div className="sidebar-foot">
