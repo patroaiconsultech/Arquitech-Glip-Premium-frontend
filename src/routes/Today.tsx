@@ -48,7 +48,7 @@ export default function Today(){
         <Rows title="ATRASOS" id="atrasos" kind="tasks" items={data.overdue_tasks||[]} loading={loading} empty="Nenhuma tarefa atrasada informada."/>
         <Rows title="DECISÕES ABERTAS" id="decisoes-abertas" kind="decisions" items={data.open_decisions||[]} loading={loading} empty="Nenhuma decisão aberta informada."/>
         <Rows title="AGUARDANDO APROVAÇÃO" id="aguardando-aprovacao" kind="approvals" items={data.awaiting_approvals||[]} keyName="draft_id" loading={loading} empty="Nenhuma aprovação aguardando nesta visão."/>
-        <Rows title="PRÓXIMOS 14 DIAS" id="proximos-prazos" kind="tasks" items={data.next_deadlines||[]} loading={loading} empty="Nenhum prazo próximo informado. Consulte também tarefas posteriores ou sem prazo."/>
+        <Rows title="PRÓXIMOS PRAZOS (14 DIAS)" id="proximos-prazos" kind="tasks" items={data.next_deadlines||[]} loading={loading} empty="Nenhum prazo próximo informado. Consulte também tarefas posteriores ou sem prazo."/>
       </div>
       <section className="glass panel risk-projects">
         <h2 className="section-kicker">PROJETOS EM RISCO</h2>

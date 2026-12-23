@@ -4,6 +4,17 @@ import Shell from "../components/Shell";
 import {api} from "../api";
 import ProjectScope from "./ProjectScope";
 import {projectJourney,projectModuleHref,projectStatus} from "../operations/journey.mjs";
+import type {ModuleTarget} from "../operations/journey.mjs";
+
+// Labels remain in the route responsible for rendering the modules.
+const moduleLabels:Record<string,string>={
+  schedule:"Cronograma (Timeline)",stages:"Etapas",tasks:"Tarefas",milestones:"Marcos",
+  documents:"Documentos e manuais",decisions:"Decisões",assets:"Mídia / 3D / BIM",
+  providers:"Prestadores",budgets:"Orçamento",communications:"Comunicação",
+  memory:"Memória",executions:"Execuções",artifacts:"Artefatos & CAD/BIM",
+  "visual-ai":"Estúdio Visual IA","/app/approvals":"Aprovações"
+};
+const moduleLabel=(item:ModuleTarget)=>moduleLabels[item.view||item.route||item.global||""]||"Módulo";
 export default function ProjectPage(){const {projectId=""}=useParams();return <ProjectDetail key={projectId} projectId={projectId}/>;}
 function ProjectDetail({projectId}:{projectId:string}){
   const [p,setP]=useState<any>(),[s,setS]=useState<any>(),[ov,setOv]=useState<any>(),[memory,setMemory]=useState<any[]>([]),[executions,setExecutions]=useState<any[]>([]),[error,setError]=useState("");
@@ -40,8 +51,8 @@ function ProjectDetail({projectId}:{projectId:string}){
         {projectJourney.map(group=><section className="glip-journey-group" key={group.id} aria-labelledby={"journey-"+group.id}>
           <div className="glip-journey-title"><h3 id={"journey-"+group.id}>{group.title}</h3><p>{group.description}</p></div>
           <div className="module-grid">
-            {group.items.map(item=><Link className="glass module-card" key={item.name} to={projectModuleHref(projectId,item)}>
-              <strong>{item.name}</strong><span>{item.note||"Abrir →"}</span>
+            {group.items.map(item=><Link className="glass module-card" key={projectModuleHref(projectId,item)} to={projectModuleHref(projectId,item)}>
+              <strong>{moduleLabel(item)}</strong><span>{item.note||"Abrir →"}</span>
             </Link>)}
           </div>
         </section>)}

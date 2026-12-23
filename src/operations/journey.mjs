@@ -1,15 +1,15 @@
 export const projectJourney = Object.freeze([
   {id:"plan",title:"1. Planejamento",description:"Organize etapas, prazos e atividades.",items:[
-    {name:"Etapas",view:"stages"},{name:"Cronograma",view:"schedule"},{name:"Tarefas",view:"tasks"},{name:"Marcos",view:"milestones"}
+    {view:"stages"},{view:"schedule"},{view:"tasks"},{view:"milestones"}
   ]},
   {id:"documents",title:"2. Documentos e projeto técnico",description:"Consulte manuais, desenhos e evidências.",items:[
-    {name:"Documentos e manuais",view:"documents"},{name:"Mídia / 3D / BIM",view:"assets"},{name:"Artefatos e CAD/BIM",route:"artifacts"},{name:"Estúdio Visual IA",route:"visual-ai",note:"Consulte disponibilidade"}
+    {view:"documents"},{view:"assets"},{route:"artifacts"},{route:"visual-ai",note:"Consulte disponibilidade"}
   ]},
   {id:"execution",title:"3. Custos e execução",description:"Acompanhe estimativas, prestadores e comunicação.",items:[
-    {name:"Orçamento",view:"budgets"},{name:"Prestadores",view:"providers"},{name:"Comunicação",view:"communications"},{name:"Decisões",view:"decisions"},{name:"Aprovações",global:"/app/approvals"}
+    {view:"budgets"},{view:"providers"},{view:"communications"},{view:"decisions"},{global:"/app/approvals"}
   ]},
   {id:"history",title:"4. Histórico e inteligência",description:"Revise contexto e execuções registradas.",items:[
-    {name:"Memória",view:"memory"},{name:"Execuções",view:"executions"}
+    {view:"memory"},{view:"executions"}
   ]}
 ]);
 export function projectModuleHref(projectId,item){
