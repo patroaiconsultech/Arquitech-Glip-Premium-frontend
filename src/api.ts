@@ -60,6 +60,9 @@ export const api={
   adminRevokeInvite:(id:string)=>post(`/api/v1/admin/invitations/${encodeURIComponent(id)}/revoke`,{}) as Promise<AdminInvitation>,
   acceptInvitation:(token:string,password:string)=>post("/api/v1/invitations/accept",{token,password}) as Promise<{status:string;tenant_id:string}>,
   nativeLogin:(tenant_id:string,email:string,password:string)=>post("/api/v1/auth/login",{tenant_id,email,password}),
+  passwordPolicy:()=>req<{min_length:number;max_length:number}>("/api/v1/auth/password-policy"),
+  changePassword:(current_password:string,new_password:string,confirm_password:string)=>
+    post("/api/v1/auth/change-password",{current_password,new_password,confirm_password}) as Promise<{status:string;reauthentication_required:boolean}>,
   logout:()=>post("/api/v1/auth/logout",{}),
   me:()=>req<any>("/api/v1/me"),
   today:()=>req<any>("/api/v1/dashboard/today"),
