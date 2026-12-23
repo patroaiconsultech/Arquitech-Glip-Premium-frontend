@@ -1,6 +1,7 @@
 import {ReactNode,useEffect,useRef,useState} from "react";
 import {Link,useLocation,useNavigate} from "react-router-dom";
 import {api} from "../api";
+import "../glip-workspace-ux.css";
 
 export default function Shell({children,immersive=false}:{children:ReactNode;immersive?:boolean}){
   const location=useLocation();
@@ -44,10 +45,10 @@ export default function Shell({children,immersive=false}:{children:ReactNode;imm
         onClick={()=>{setNavOpen(false);menuButton.current?.focus();}}
         aria-label="Fechar menu principal">✕</button>
     </div>}
-    <Link className="brand" to="/app"><span className="brand-mark">G</span><span>GLIP</span></Link>
+    <Link className="brand" to="/app"><span className="brand-mark">G</span><span>GLiP</span></Link>
     <nav aria-label="Seções da plataforma">
-      <Link className={location.pathname==="/app/today"?"active":""} to="/app/today">Hoje</Link>
-      <Link className={location.pathname==="/app"?"active":""} to="/app">Projetos</Link>
+      <Link className={location.pathname==="/app/today"?"active":""} aria-current={location.pathname==="/app/today"?"page":undefined} to="/app/today">Hoje</Link>
+      <Link className={(location.pathname==="/app"||location.pathname.startsWith("/app/projects/"))?"active":""} aria-current={location.pathname==="/app"?"page":location.pathname.startsWith("/app/projects/")?"location":undefined} to="/app">Projetos</Link>
       <Link className={location.pathname==="/app/clients"?"active":""} to="/app/clients">Clientes</Link>
       <Link className={location.pathname==="/app/providers"?"active":""} to="/app/providers">Prestadores</Link>
       <Link className={location.pathname.includes("approvals")?"active":""} to="/app/approvals">Aprovações</Link>
@@ -55,12 +56,12 @@ export default function Shell({children,immersive=false}:{children:ReactNode;imm
       {owner&&<Link className={location.pathname==="/app/admin"?"active":""} to="/app/admin">Administração</Link>}
     </nav>
     <div className="sidebar-foot">
-      <span><span className="status-dot"/>GLIP domain plane</span>
+      <span><span className="status-dot"/>GLiP Arquitetura</span>
       <button className="button ghost" onClick={logout}>Sair</button>
     </div>
   </aside>;
 
-  return <div className={`app-shell${immersive?" app-shell--intelligence":""}`}>
+  return <div className={`app-shell${immersive?" app-shell--intelligence":" glip-ux-v2"}`}>
     {immersive&&<header className="shell-focus-header">
       <button ref={menuButton} type="button" className="shell-menu-trigger"
         onClick={()=>setNavOpen(true)}
