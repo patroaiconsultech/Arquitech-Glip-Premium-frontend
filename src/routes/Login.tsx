@@ -69,6 +69,7 @@ export default function Login(){
         <span className="ux01-kicker">ACESSO À PLATAFORMA</span>
         <h2>Bem-vindo de volta.</h2>
         <p className="ux01-auth-intro">Use as credenciais do seu espaço de trabalho GLIP.</p>
+        {location.state?.passwordChangeConfirmed===true&&<p className="ux01-auth-note" role="status">Senha alterada. Entre novamente com a nova senha.</p>}
 
         {!(q.get("tenant")||import.meta.env.VITE_GLIP_DEFAULT_TENANT_ID)&&<>
           <label htmlFor="workspace">Espaço de trabalho</label>
