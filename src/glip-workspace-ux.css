@@ -44,3 +44,10 @@
 .glip-ux-v2 .project-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 @media(max-width:900px){.glip-ux-v2>.sidebar{min-width:0;flex-wrap:wrap;gap:8px}.glip-ux-v2>.sidebar:not(.sidebar--drawer) nav{display:flex;flex:1 1 100%;overflow:auto;margin:0;padding:2px 0;gap:4px}.glip-ux-v2>.sidebar:not(.sidebar--drawer) .sidebar-foot{display:flex;order:-1;flex:0 0 auto;margin:0 0 0 auto}.glip-ux-v2>.sidebar:not(.sidebar--drawer) .brand{order:-2}.glip-ux-v2>.sidebar:not(.sidebar--drawer) .sidebar-foot>span{display:none}}
 @media(max-width:560px){.glip-ux-v2>.workspace{padding:16px 12px}.glip-ux-v2 .project-head-actions{flex-wrap:wrap}.glip-ux-v2 .new-project{display:grid;grid-template-columns:1fr}.glip-ux-v2 .new-project button{min-height:44px}.glip-ux-v2 .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.glip-ux-v2 .metric,.glip-ux-v2 .panel{padding:14px}.glip-ux-v2 .metric strong{font-size:1.25rem;overflow-wrap:anywhere}.glip-ux-v2 .today-row{flex-wrap:wrap}.glip-ux-v2 .module-card{min-height:62px}.glip-ux-v2 .glip-module-nav{overflow:auto;flex-wrap:nowrap;padding:4px 0}.glip-ux-v2 .glip-module-nav>a{white-space:nowrap}}
+
+/* Native password profile, local state only. */
+.glip-ux-v2 .glip-password-form{max-width:720px;display:grid;gap:12px}
+.glip-ux-v2 .glip-password-form .glip-password-field{display:grid;gap:6px}
+.glip-ux-v2 .glip-password-form .glip-password-field label{margin:0}
+.glip-ux-v2 .glip-password-field .button{justify-self:start;min-height:40px}
+.glip-ux-v2 .glip-password-form>.button{justify-self:start;min-height:44px}
